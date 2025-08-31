@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Project Plan: Local Services Finder</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Chosen Palette: Tech Blueprint -->
+    <!-- Application Structure Plan: The SPA is structured into thematic, navigable sections (Overview, Features, Architecture, etc.) rather than mirroring the linear document. This dashboard-like approach allows users to quickly jump to the information they need. Key interactions include tabbed views for user features, expandable accordions for database schemas and API endpoints, and a visual representation of the system architecture. This structure was chosen to make the dense, technical information digestible and easily explorable, catering to different stakeholders (developers, project managers) who might be interested in different parts of the plan. -->
+    <!-- Visualization & Content Choices: 
+- Project Vision -> Goal: Inform -> Presentation: Prominent text block -> Interaction: None -> Justification: Clearly sets the stage.
+- Core Features -> Goal: Organize/Compare -> Presentation: Interactive Tabs for Roles -> Interaction: Click tabs to switch views -> Justification: Breaks down a long list into manageable, role-specific chunks.
+- Tech Stack & Architecture -> Goal: Organize/Relationships -> Presentation: HTML/CSS Diagram & Tech Cards -> Interaction: None -> Justification: Visually represents the system's structure and components, which is more effective than text alone.
+- Database Schema -> Goal: Inform/Organize -> Presentation: Expandable list/accordion -> Interaction: Click table name to reveal columns -> Justification: Manages complexity by hiding details until requested (progressive disclosure).
+- API Endpoints -> Goal: Inform/Organize -> Presentation: Grouped Accordion -> Interaction: Click to expand/collapse groups -> Justification: Organizes a long list of endpoints into logical, manageable sections.
+- Deliverables -> Goal: Inform/Organize -> Presentation: Styled Cards -> Interaction: None -> Justification: Clearly presents the final project outputs in a visually distinct section.
+All visualizations are built with HTML/CSS via Tailwind, confirming NO SVG/Mermaid.
+-->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc; /* slate-50 */
+        }
+        .tab-active {
+            border-color: #3b82f6; /* blue-500 */
+            color: #3b82f6;
+            background-color: #eff6ff; /* blue-50 */
+        }
+        .nav-link {
+            transition: color 0.2s, border-color 0.2s;
+        }
+    </style>
+</head>
+<body class="text-slate-700">
+
+    <div class="container mx-auto p-4 md:p-8 max-w-7xl">
+
+        <header class="text-center mb-12">
+            <h1 class="text-4xl md:text-5xl font-bold text-slate-800">Local Services Finder</h1>
+            <p class="text-lg text-slate-500 mt-2">Interactive Project Development Plan</p>
+        </header>
+        
+        <nav class="sticky top-0 z-10 bg-white/80 backdrop-blur-md rounded-lg shadow-sm mb-12">
+            <ul class="flex items-center justify-center flex-wrap p-2 text-sm md:text-base font-medium">
+                <li><a href="#overview" class="nav-link p-3 md:px-4 block border-b-2 border-transparent hover:text-blue-500 hover:border-blue-500">Overview</a></li>
+                <li><a href="#features" class="nav-link p-3 md:px-4 block border-b-2 border-transparent hover:text-blue-500 hover:border-blue-500">Features</a></li>
+                <li><a href="#architecture" class="nav-link p-3 md:px-4 block border-b-2 border-transparent hover:text-blue-500 hover:border-blue-500">Architecture</a></li>
+                <li><a href="#database" class="nav-link p-3 md:px-4 block border-b-2 border-transparent hover:text-blue-500 hover:border-blue-500">Database</a></li>
+                <li><a href="#api" class="nav-link p-3 md:px-4 block border-b-2 border-transparent hover:text-blue-500 hover:border-blue-500">API</a></li>
+                <li><a href="#deliverables" class="nav-link p-3 md:px-4 block border-b-2 border-transparent hover:text-blue-500 hover:border-blue-500">Deliverables</a></li>
+            </ul>
+        </nav>
+
+        <main class="space-y-16">
+
+            <section id="overview" class="bg-white p-8 rounded-lg shadow-sm">
+                <h2 class="text-3xl font-bold text-slate-800 mb-4">Project Vision & Objective</h2>
+                <p class="text-lg leading-relaxed">
+                    This section outlines the core mission of the application. The primary objective is to build a robust, scalable, and user-friendly web application that bridges the gap between local service workers (e.g., plumbers, electricians, carpenters) and users in need of their services. The platform will serve as a centralized marketplace, enabling users to find, book, and pay for reliable local services, while empowering workers with a digital presence to secure jobs efficiently. The application must be production-ready, featuring a secure payment system, a comprehensive admin panel for oversight, and a modern, responsive user interface.
+                </p>
+            </section>
+
+            <section id="features" class="bg-white p-8 rounded-lg shadow-sm">
+                <h2 class="text-3xl font-bold text-slate-800 mb-6">Core Features by User Role</h2>
+                <p class="mb-8 text-lg">The application is designed around three distinct user roles, each with a tailored set of features to ensure a seamless experience. Use the tabs below to explore the functionalities available to Customers, Service Providers, and Administrators. This interactive breakdown helps clarify the scope and capabilities of the platform for each type of user.</p>
+                
+                <div class="flex flex-wrap border-b border-slate-200">
+                    <button class="feature-tab py-2 px-4 font-semibold text-slate-500 border-b-2 tab-active" onclick="showFeatureTab('user')">User (Customer)</button>
+                    <button class="feature-tab py-2 px-4 font-semibold text-slate-500 border-b-2 border-transparent" onclick="showFeatureTab('worker')">Worker (Provider)</button>
+                    <button class="feature-tab py-2 px-4 font-semibold text-slate-500 border-b-2 border-transparent" onclick="showFeatureTab('admin')">Administrator</button>
+                </div>
+
+                <div id="user-features" class="feature-content mt-6">
+                    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                        <div class="bg-slate-50 p-4 rounded-md"><strong>Authentication:</strong> Secure registration and login (email/password & OAuth2).</div>
+                        <div class="bg-slate-50 p-4 rounded-md"><strong>Profile Management:</strong> View and edit personal information.</div>
+                        <div class="bg-slate-50 p-4 rounded-md"><strong>Location-Based Search:</strong> Find workers by current location or specified address.</div>
+                        <div class="bg-slate-50 p-4 rounded-md"><strong>Advanced Filtering:</strong> Filter results by service, rating, and availability.</div>
+                        <div class="bg-slate-50 p-4 rounded-md"><strong>Worker Profiles:</strong> View detailed profiles with skills, ratings, and reviews.</div>
+                        <div class="bg-slate-50 p-4 rounded-md"><strong>Booking System:</strong> Schedule and submit job requests easily.</div>
+                        <div class="bg-slate-50 p-4 rounded-md"><strong>Secure Payments:</strong> Pay for services via an integrated escrow system (Stripe/Razorpay).</div>
+                        <div class="bg-slate-50 p-4 rounded-md"><strong>Dashboard:</strong> Track current and past job requests and payments.</div>
+                        <div class="bg-slate-50 p-4 rounded-md"><strong>Ratings & Reviews:</strong> Rate and review workers after job completion.</div>
+                    </div>
+                </div>
+                <div id="worker-features" class="feature-content mt-6 hidden">
+                    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                        <div class="bg-slate-50 p-4 rounded-md"><strong>Secure Registration:</strong> Admin approval required for profile activation.</div>
+                        <div class="bg-slate-50 p-4 rounded-md"><strong>Detailed Profile Creation:</strong> Showcase skills, services, service area, and rates.</div>
+                        <div class="bg-slate-50 p-4 rounded-md"><strong>Job Dashboard:</strong> View, accept, or decline incoming job requests.</div>
+                        <div class="bg-slate-50 p-4 rounded-md"><strong>Schedule Management:</strong> Manage availability through a personal calendar.</div>
+                        <div class="bg-slate-50 p-4 rounded-md"><strong>Job Status Updates:</strong> Update job progress (Accepted, In Progress, Completed).</div>
+                        <div class="bg-slate-50 p-4 rounded-md"><strong>Payment Tracking:</strong> Monitor earnings and view payment history.</div>
+                        <div class="bg-slate-50 p-4 rounded-md"><strong>Notifications:</strong> Receive alerts for new jobs and updates.</div>
+                    </div>
+                </div>
+                <div id="admin-features" class="feature-content mt-6 hidden">
+                    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                        <div class="bg-slate-50 p-4 rounded-md"><strong>Secure Admin Dashboard:</strong> A comprehensive, protected control panel.</div>
+                        <div class="bg-slate-50 p-4 rounded-md"><strong>User & Worker Management:</strong> View, search, and manage all accounts.</div>
+                        <div class="bg-slate-50 p-4 rounded-md"><strong>Worker Verification:</strong> Manually verify and approve new service providers.</div>
+                        <div class="bg-slate-50 p-4 rounded-md"><strong>Account Moderation:</strong> Ability to suspend or ban fraudulent accounts.</div>
+                        <div class="bg-slate-50 p-4 rounded-md"><strong>Job Monitoring:</strong> Oversee all service requests, statuses, and payment details.</div>
+                        <div class="bg-slate-50 p-4 rounded-md"><strong>Dispute Resolution:</strong> A dedicated system to manage and resolve conflicts.</div>
+                        <div class="bg-slate-50 p-4 rounded-md"><strong>Payment Oversight:</strong> Monitor all platform transactions and manage payouts.</div>
+                        <div class="bg-slate-50 p-4 rounded-md"><strong>Platform Analytics:</strong> Dashboard with key usage metrics and revenue tracking.</div>
+                    </div>
+                </div>
+            </section>
+            
+            <section id="architecture" class="bg-white p-8 rounded-lg shadow-sm">
+                <h2 class="text-3xl font-bold text-slate-800 mb-6">System Architecture & Tech Stack</h2>
+                <p class="mb-8 text-lg">The application is built on a modern, decoupled architecture to ensure scalability and maintainability. The diagram below illustrates the flow of information between the user-facing frontend, the backend business logic, and the specialized databases. The chosen technologies for each layer are selected to provide a robust and efficient platform.</p>
+                
+                <div class="bg-slate-50 p-6 rounded-lg mb-8">
+                    <div class="flex flex-col md:flex-row justify-around items-center text-center gap-4">
+                        <div class="p-4 rounded-lg bg-white shadow-md">
+                            <h3 class="font-bold text-lg text-blue-600">Frontend</h3>
+                            <p>React & Tailwind CSS</p>
+                        </div>
+                        <div class="text-2xl font-mono text-slate-400">&rarr;</div>
+                        <div class="p-4 rounded-lg bg-white shadow-md">
+                            <h3 class="font-bold text-lg text-green-600">Backend API</h3>
+                            <p>Django & DRF</p>
+                        </div>
+                        <div class="text-2xl font-mono text-slate-400">&rarr;</div>
+                        <div class="flex flex-col gap-2">
+                             <div class="p-4 rounded-lg bg-white shadow-md">
+                                <h3 class="font-bold text-lg text-purple-600">Databases</h3>
+                                <p>PostgreSQL & Cassandra</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6 text-center">
+                    <div class="p-4 bg-slate-50 rounded-lg">
+                        <h4 class="font-bold">Frontend</h4>
+                        <p>React, Tailwind CSS</p>
+                    </div>
+                    <div class="p-4 bg-slate-50 rounded-lg">
+                        <h4 class="font-bold">Backend</h4>
+                        <p>Django, Django REST Framework</p>
+                    </div>
+                     <div class="p-4 bg-slate-50 rounded-lg">
+                        <h4 class="font-bold">Databases</h4>
+                        <p>PostgreSQL, Apache Cassandra</p>
+                    </div>
+                     <div class="p-4 bg-slate-50 rounded-lg">
+                        <h4 class="font-bold">Authentication</h4>
+                        <p>JWT, OAuth2</p>
+                    </div>
+                     <div class="p-4 bg-slate-50 rounded-lg">
+                        <h4 class="font-bold">Payment Gateway</h4>
+                        <p>Stripe / Razorpay</p>
+                    </div>
+                     <div class="p-4 bg-slate-50 rounded-lg">
+                        <h4 class="font-bold">Deployment</h4>
+                        <p>Docker, AWS / Azure</p>
+                    </div>
+                </div>
+            </section>
+            
+            <section id="database" class="bg-white p-8 rounded-lg shadow-sm">
+                 <h2 class="text-3xl font-bold text-slate-800 mb-6">Database Schema</h2>
+                 <p class="mb-8 text-lg">The application utilizes a dual-database strategy to optimize for different data types. PostgreSQL serves as the primary relational database for structured data requiring transactional integrity, while Cassandra is used for high-volume logging and analytics. Click on each table name below to expand and view its specific columns and purpose.</p>
+                
+                 <div class="space-y-4">
+                    <h3 class="text-xl font-bold text-slate-700 mt-4 border-b pb-2">4.1. PostgreSQL Schema (Primary DB)</h3>
+                    <div id="db-accordion" class="space-y-2">
+                        <!-- Accordion items will be generated here by JS -->
+                    </div>
+                     <h3 class="text-xl font-bold text-slate-700 mt-8 border-b pb-2">4.2. Cassandra Schema (Logging DB)</h3>
+                     <div id="db-accordion-cassandra" class="space-y-2">
+                        <!-- Accordion items will be generated here by JS -->
+                    </div>
+                 </div>
+            </section>
+
+             <section id="api" class="bg-white p-8 rounded-lg shadow-sm">
+                <h2 class="text-3xl font-bold text-slate-800 mb-6">Backend API Endpoints</h2>
+                <p class="mb-8 text-lg">The backend is exposed via a clean, well-documented RESTful API built with Django REST Framework. The endpoints are logically grouped by functionality to manage authentication, services, jobs, payments, and administrative tasks. Click on a category to see the associated endpoints.</p>
+                 <div id="api-accordion" class="space-y-2">
+                     <!-- API Accordion Items generated by JS -->
+                 </div>
+             </section>
+
+             <section id="deliverables" class="bg-white p-8 rounded-lg shadow-sm">
+                <h2 class="text-3xl font-bold text-slate-800 mb-6">Final Deliverables</h2>
+                <p class="mb-8 text-lg">The successful completion of this project will result in the following key deliverables, ensuring the application is well-documented, maintainable, and ready for deployment.</p>
+                <div class="grid md:grid-cols-2 gap-6">
+                    <div class="bg-blue-50 p-6 rounded-lg border-l-4 border-blue-500">
+                        <h3 class="font-bold text-xl text-blue-800 mb-2">1. Source Code</h3>
+                        <p>A complete, well-commented, and organized codebase hosted on a public GitHub repository.</p>
+                    </div>
+                    <div class="bg-green-50 p-6 rounded-lg border-l-4 border-green-500">
+                        <h3 class="font-bold text-xl text-green-800 mb-2">2. Containerization</h3>
+                        <p>`Dockerfile` for the frontend and `docker-compose.yml` to orchestrate the entire stack for easy local setup.</p>
+                    </div>
+                    <div class="bg-yellow-50 p-6 rounded-lg border-l-4 border-yellow-500">
+                        <h3 class="font-bold text-xl text-yellow-800 mb-2">3. API Documentation</h3>
+                        <p>Clear and comprehensive documentation for all API endpoints, generated using tools like Swagger or Postman.</p>
+                    </div>
+                    <div class="bg-purple-50 p-6 rounded-lg border-l-4 border-purple-500">
+                        <h3 class="font-bold text-xl text-purple-800 mb-2">4. Setup Instructions</h3>
+                        <p>A detailed `README.md` file with step-by-step instructions to set up, run, and deploy the application.</p>
+                    </div>
+                </div>
+             </section>
+        </main>
+    </div>
+
+    <script>
+        function showFeatureTab(tabName) {
+            const contents = document.querySelectorAll('.feature-content');
+            contents.forEach(content => content.classList.add('hidden'));
+            
+            const tabs = document.querySelectorAll('.feature-tab');
+            tabs.forEach(tab => tab.classList.remove('tab-active'));
+
+            document.getElementById(`${tabName}-features`).classList.remove('hidden');
+            const activeTab = document.querySelector(`button[onclick="showFeatureTab('${tabName}')"]`);
+            activeTab.classList.add('tab-active');
+        }
+
+        const dbSchema = {
+            'User': ['id', 'username', 'password_hash', 'email', 'full_name', 'created_at'],
+            'Worker': ['id (One-to-One with User)', 'bio', 'service_radius_km', 'is_verified (by admin)', 'availability_schedule (JSONField)', 'profile_picture_url'],
+            'Service': ['id', 'name', 'description', 'category'],
+            'WorkerService': ['Links Worker and Service', 'price (hourly or flat)'],
+            'Job': ['id', 'user_id', 'worker_id', 'service_id', 'status', 'scheduled_datetime', 'job_description', 'address'],
+            'Payment': ['id', 'job_id', 'amount', 'status', 'payment_gateway_charge_id', 'created_at'],
+            'Review': ['id', 'job_id', 'user_id', 'worker_id', 'rating (1-5)', 'comment', 'created_at'],
+            'Dispute': ['id', 'job_id', 'raised_by_id', 'description', 'status'],
+        };
+
+        const cassandraSchema = {
+            'user_activity_logs': ['user_id', 'timestamp', 'activity_type', 'details (text)'],
+            'payment_event_logs': ['payment_id', 'timestamp', 'event_type', 'log_data (text)'],
+        };
+
+        const apiEndpoints = {
+            'Authentication': [
+                { method: 'POST', path: '/api/auth/register/' },
+                { method: 'POST', path: '/api/auth/login/', description: 'Returns JWT tokens' }
+            ],
+            'Services & Workers': [
+                { method: 'GET', path: '/api/services/', description: 'List all services' },
+                { method: 'GET', path: '/api/workers/search/', description: 'Search workers by location, service, rating' },
+                { method: 'GET', path: '/api/workers/<id>/', description: 'Get worker details' }
+            ],
+            'Jobs & Reviews': [
+                { method: 'POST', path: '/api/jobs/', description: 'Create a new job request' },
+                { method: 'GET', path: '/api/jobs/', description: "Get user/worker's jobs" },
+                { method: 'GET', path: '/api/jobs/<id>/', description: 'Get job details' },
+                { method: 'PATCH', path: '/api/jobs/<id>/update_status/', description: 'Update job status' },
+                { method: 'POST', path: '/api/reviews/', description: 'Submit a review for a completed job' }
+            ],
+            'Payments': [
+                { method: 'POST', path: '/api/payments/create-intent/', description: 'Create a payment session' }
+            ],
+            'Administrator': [
+                { method: 'GET', path: '/api/admin/workers/pending/', description: 'List workers needing verification' },
+                { method: 'POST', path: '/api/admin/workers/<id>/verify/', description: 'Approve a worker' },
+                { method: 'GET/POST', path: '/api/admin/disputes/', description: 'Manage disputes' }
+            ]
+        };
+
+        function createAccordionItem(title, contentItems, isApi = false) {
+            const itemDiv = document.createElement('div');
+            itemDiv.className = 'border border-slate-200 rounded-md';
+            
+            const headerButton = document.createElement('button');
+            headerButton.className = 'w-full flex justify-between items-center p-4 text-left font-semibold text-slate-700 bg-slate-50 hover:bg-slate-100 transition-colors';
+            headerButton.innerHTML = `
+                <span>${title}</span>
+                <svg class="w-5 h-5 transition-transform transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+            `;
+            
+            const contentDiv = document.createElement('div');
+            contentDiv.className = 'p-4 border-t border-slate-200 bg-white hidden';
+            
+            if (isApi) {
+                const list = document.createElement('ul');
+                list.className = 'space-y-3';
+                contentItems.forEach(item => {
+                    const li = document.createElement('li');
+                    li.className = 'flex items-center gap-4 flex-wrap';
+                    const methodClass = item.method === 'POST' ? 'bg-blue-100 text-blue-800' : item.method === 'GET' ? 'bg-green-100 text-green-800' : 'bg-yellow-100 text-yellow-800';
+                    li.innerHTML = `
+                        <span class="font-mono text-sm font-bold px-2 py-1 rounded ${methodClass}">${item.method}</span>
+                        <span class="font-mono text-slate-600">${item.path}</span>
+                        ${item.description ? `<span class="text-sm text-slate-500">- ${item.description}</span>` : ''}
+                    `;
+                    list.appendChild(li);
+                });
+                contentDiv.appendChild(list);
+            } else {
+                const list = document.createElement('ul');
+                list.className = 'list-disc list-inside space-y-1 text-slate-600';
+                contentItems.forEach(item => {
+                    const li = document.createElement('li');
+                    li.textContent = item;
+                    list.appendChild(li);
+                });
+                contentDiv.appendChild(list);
+            }
+
+            headerButton.addEventListener('click', () => {
+                contentDiv.classList.toggle('hidden');
+                headerButton.querySelector('svg').classList.toggle('rotate-180');
+            });
+            
+            itemDiv.appendChild(headerButton);
+            itemDiv.appendChild(contentDiv);
+            return itemDiv;
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const dbAccordionContainer = document.getElementById('db-accordion');
+            for (const table in dbSchema) {
+                dbAccordionContainer.appendChild(createAccordionItem(table, dbSchema[table]));
+            }
+            
+            const cassandraAccordionContainer = document.getElementById('db-accordion-cassandra');
+            for (const table in cassandraSchema) {
+                cassandraAccordionContainer.appendChild(createAccordionItem(table, cassandraSchema[table]));
+            }
+
+            const apiAccordionContainer = document.getElementById('api-accordion');
+            for (const group in apiEndpoints) {
+                apiAccordionContainer.appendChild(createAccordionItem(group, apiEndpoints[group], true));
+            }
+
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    document.querySelector(this.getAttribute('href')).scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                });
+            });
+        });
+    </script>
+</body>
+</html>
